@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Brain EEG Signal Classification using Machine Learning – Workload &amp; Alcohol Detection">
+    <title>Brain EEG Signal Classification | ML Dashboard</title>
+
+    <!-- Google Fonts (loaded by CSS) + Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- ── Header ──────────────────────────────────────── -->
+    <header class="header">
+        <span class="brain-icon">🧠</span>
+        <h1>Brain EEG Classifier</h1>
+        <p class="subtitle">Machine Learning-Powered EEG Signal Analysis</p>
+    </header>
+
+    <main class="container">
+
+        <!-- ── Upload & Settings Card ──────────────────── -->
+        <section class="card" id="upload-card">
+            <div class="card-title">Upload &amp; Configure</div>
+
+            <!-- File Upload -->
+            <div class="form-group">
+                <label for="eeg-file">EEG Signal File</label>
+                <div class="dropzone" id="dropzone">
+                    <div class="icon">📂</div>
+                    <div class="text">Drag &amp; drop your CSV file here or <strong>click to browse</strong></div>
+                    <input type="file" id="eeg-file" accept=".csv,.txt,.tsv">
+                </div>
+                <div class="file-name" id="file-name"></div>
+            </div>
+
+            <!-- Submit -->
+
+            <!-- Submit -->
+            <button id="analyze-btn" class="btn-primary">
+                <span id="analyze-btn-text">START ANALYSIS</span>
+            </button>
+        </section>
+
+        <!-- ── Loader ──────────────────────────────────── -->
+        <div class="loader-wrap" id="loader">
+            <div class="loader"></div>
+            <div class="loader-text">Analyzing EEG patterns…</div>
+        </div>
+
+        <!-- ── Results ─────────────────────────────────── -->
+        <section id="results-section">
+
+            <!-- Status Message -->
+            <div id="result-message" class="result-message success"></div>
+
+            <!-- Stat Cards -->
+            <div class="result-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Predicted Class</div>
+                    <div class="stat-value class-value" id="pred-class">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Model Accuracy</div>
+                    <div class="stat-value accuracy-value" id="accuracy">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Confidence Level</div>
+                    <div class="stat-value confidence-value" id="confidence">—</div>
+                </div>
+            </div>
+
+            <!-- Class Probabilities -->
+            <div class="card">
+                <div class="card-title">Class Probabilities</div>
+                <div class="prob-bars" id="prob-bars"></div>
+            </div>
+
+            <!-- EEG Signal Chart -->
+            <div class="card">
+                <div class="card-title">EEG Signal Visualization</div>
+                <div class="chart-container">
+                    <canvas id="eeg-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Feature Table -->
+            <div class="card">
+                <div class="card-title">Extracted Features</div>
+                <div class="table-wrap">
+                    <table class="features-table">
+                        <thead>
+                            <tr>
+                                <th>Channel</th>
+                                <th>Mean</th>
+                                <th>Std</th>
+                                <th>Alpha</th>
+                                <th>Beta</th>
+                                <th>Theta</th>
+                                <th>Gamma</th>
+                            </tr>
+                        </thead>
+                        <tbody id="features-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ── Toast ───────────────────────────────────────── -->
+    <div class="toast" id="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

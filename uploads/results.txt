@@ -1,0 +1,13 @@
+WORKLOAD MODEL
+  relaxed: Relaxed | conf=90.0% | prb=[1.0, 0.0, 0.0]
+  stress: High Workload | conf=89.9% | prb=[0.0, 0.0, 1.0]
+  alcohol: High Workload | conf=85.4% | prb=[0.0, 0.12, 0.88]
+
+ALCOHOL MODEL
+  relaxed: Control (Non-Alcoholic) | conf=90.0% | prb=[0.0, 1.0]
+  stress: Alcoholic | conf=90.0% | prb=[1.0, 0.0]
+  alcohol: Alcoholic | conf=90.0% | prb=[1.0, 0.0]
+
+RANDOM NOISE
+  workload: Moderate Workload | conf=70.0%
+  alcohol: Alcoholic | conf=89.9%
